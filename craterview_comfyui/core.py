@@ -46,11 +46,12 @@ Report = Callable[[str, float], None]
 
 
 def offered(models: list[dict]) -> list[dict]:
-    """The models that get a node: in service, taking a picture and giving a picture back."""
+    """The models that get a node: in service, taking the PNG a node sends and giving a picture
+    back."""
     return [m for m in models
             if not m.get("coming_soon") and not m.get("test_model")
             and (m.get("produces") or "").startswith("image/")
-            and any(kind.startswith("image/") for kind in m.get("accepts", []))]
+            and "image/png" in m.get("accepts", [])]
 
 
 def load_models(home: Path, client: CraterView | None = None) -> list[dict]:
